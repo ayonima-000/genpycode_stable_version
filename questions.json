@@ -1,0 +1,21 @@
+{
+    "pth": { "label": "Nama PT (KAPITAL)", "placeholder": "PT. LOREM IPSUM" },
+    "pt": { "label": "Nama PT", "placeholder": "PT. Lorem Ipsum" },
+    "perusahaan": { "label": "Nama Singkat Perusahaan", "placeholder": "Sejahtera" },
+    "nama": { "label": "Nama Lengkap", "placeholder": "Masukkan nama lengkap anda" },
+    "kelas": { "label": "Kelas", "placeholder": "XI GG 2" },
+    "nis-nisn": { "label": "NIS / NISN", "placeholder": "0012345678/0021436587" },
+    "jurusan": { "label": "Jurusan (KAPITAL)", "placeholder": "PERTENAKAN" },
+    "jurusann": { "label": "Jurusan", "placeholder": "Pertenakan" },
+    "judul": { "label": "Judul Laporan", "placeholder": "Masukkan judul laporan anda" },
+    "lokasi": { "label": "Lokasi / Kota", "placeholder": "Lokasi tempat anda PKL" },
+    "mm": { "label": "Bulan", "placeholder": "Bulan anda menulis Laporan" },
+    "yy": { "label": "Tahun", "placeholder": "Tahun anda menulis laporan" },
+    "tempat": { "label": "Bagian tempat anda PKL", "placeholder": "Ruang Keamanan" },
+    "pemguru": { "label": "Nama Guru Pembimbing", "placeholder": "Slamet, S.PD" },
+    "kepsek": { "label": "Nama Kepala Sekolah", "placeholder": "Sutono, S.PD" },
+    "kaprog": { "label": "Nama Kepala Program", "placeholder": "Masukkan nama kepala program" },
+    "pemdudi": { "label": "Nama Pembimbing DUDI", "placeholder": "Masukkan nama pembimbing lapangan" },
+    "pimdudi": { "label": "Nama Pimpinan DUDI", "placeholder": "Masukkan nama pimpinan perusahaan" },
+    "jabatanpimdudi": { "label": "Jabatan Pimpinan DUDI", "placeholder": "Kepala Keuangan" }
+}

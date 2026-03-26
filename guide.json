@@ -1,0 +1,30 @@
+[
+    {
+        "id": 1,
+        "title": "Mengubah Teks",
+        "asset": "Guide-1.jpg",
+        "type": "image",
+        "description": "Anda harus mengubah placeholder teks pada tiap sub-bab dengan materi yang anda buat sesuai dengan kegiatan yang anda lakukan selama PKL."
+    },
+    {
+        "id": 2,
+        "title": "Mengubah Gambar, Table, Teks Lampiran",
+        "asset": "Guide-2.jpg",
+        "type": "image",
+        "description": "Anda harus mengganti placeholder gambar/table yang terdapat di sub-bab lampiran dengan dokumentasi asli kegiatan anda."
+    },
+    {
+        "id": 3,
+        "title": "Ubah Format Word menjadi Google Docs",
+        "asset": "Guide-3.mp4",
+        "type": "video",
+        "description": "Convert format docx menjadi Google docs dengan cara upload ke Drive lalu pilih 'Buka dengan Google Dokumen' untuk kolaborasi lebih mudah."
+    },
+    {
+        "id": 4,
+        "title": "Update Table Otomatis",
+        "asset": "Guide-4.mp4",
+        "type": "video",
+        "description": "Anda harus mengupdate table DAFTAR ISI, DAFTAR TABLE, DAFTAR GAMBAR, dan DAFTAR LAMPIRAN ketika semua materi, gambar dan table telah selesai diperbarui."
+    }
+]

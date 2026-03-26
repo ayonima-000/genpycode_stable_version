@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Laporan PKL | v2.0</title>
+    <link rel="icon" type="image/svg+xml" href="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#3b82f6">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        .logo-slider { display: flex; width: calc(250px * 14); animation: scroll 20s linear infinite; }
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(calc(-250px * 7)); } }
+        .error-border { border-color: #ef4444 !important; border-width: 2px !important; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-slate-900 dark:text-gray-100 transition-colors duration-300">
+    <div id="root"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        const questions = {{ questions | tojson }};
+        const ver = {{ ver | tojson }};
+        const desc = {{ desc | tojson }};
+        const terms = {{ terms | tojson }};
+        const guides = {{ guides | tojson }};
+        const info = {{ info | tojson }};
+
+        const steps = [
+            { id: 1, title: 'Personal', fields: ['nama', 'kelas', 'nis-nisn', 'jurusan', 'jurusann'] },
+            { id: 2, title: 'Sekolah', fields: ['judul', 'lokasi', 'mm', 'yy', 'kepsek', 'kaprog', 'pemguru'] },
+            { id: 3, title: 'Perusahaan', fields: ['pth', 'pt', 'perusahaan', 'tempat', 'pemdudi', 'pimdudi', 'jabatanpimdudi'] }
+        ];
+
+        const Navbar = ({ onShowInfo, onToggleDark, isDark }) => (
+            <div className="fixed top-0 inset-x-0 p-6 flex justify-between items-center z-40 pointer-events-none">
+                <button onClick={onShowInfo} className="pointer-events-auto w-12 h-12 rounded-2xl bg-white/80 dark:bg-slate-800/80 backdrop-blur shadow-lg flex items-center justify-center text-blue-600 dark:text-blue-400 text-xl hover:scale-110 transition-all duration-300">
+                    <i className="fas fa-circle-info"></i>
+                </button>
+                <button onClick={onToggleDark} className="pointer-events-auto w-12 h-12 rounded-2xl bg-white/80 dark:bg-slate-800/80 backdrop-blur shadow-lg flex items-center justify-center hover:scale-110 transition-all duration-300">
+                    {isDark ? <i className="fas fa-sun text-white text-xl"></i> : <i className="fas fa-moon text-blue-600 text-xl"></i>}
+                </button>
+            </div>
+        );
+
+        const Modal = ({ isOpen, onClose, title, children }) => {
+            if (!isOpen) return null;
+            return (
+                <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+                    <div className="bg-white dark:bg-slate-800 rounded-3xl max-w-lg w-full p-8 shadow-2xl relative">
+                        <button onClick={onClose} className="absolute top-6 right-6 text-gray-400 hover:text-gray-600 dark:hover:text-white transition text-xl">
+                            <i className="fas fa-times"></i>
+                        </button>
+                        <h2 className="text-2xl font-bold mb-6 flex items-center gap-3 text-blue-600 dark:text-blue-400">{title}</h2>
+                        <div className="max-h-[60vh] overflow-y-auto pr-2 custom-scrollbar">{children}</div>
+                    </div>
+                </div>
+            );
+        };
+
+        const Footer = () => {
+            const logos = [
+                { name: 'Gemini CLI', icon: 'fa-terminal' }, { name: 'DeepSeek', icon: 'fa-brain' },
+                { name: 'Python', icon: 'fa-brands fa-python' }, { name: 'HTML', icon: 'fa-brands fa-html5' },
+                { name: 'React', icon: 'fa-brands fa-react' }, { name: 'Google Docs', icon: 'fa-file-invoice' },
+                { name: 'Word', icon: 'fa-file-word' }
+            ];
+            return (
+                <footer className="mt-24 border-t border-gray-100 dark:border-slate-800 w-full py-20 px-6">
+                    <p className="text-center text-gray-400 font-bold text-xs uppercase tracking-widest mb-12 text-center">Build by</p>
+                    <div className="relative w-full overflow-hidden mb-16 py-4">
+                        <div className="logo-slider">
+                            {[...logos, ...logos].map((logo, i) => (
+                                <div key={i} className="w-[250px] flex items-center justify-center gap-4 text-gray-300 dark:text-slate-700 hover:text-blue-500 dark:hover:text-blue-400 transition-colors cursor-default">
+                                    <i className={`fas ${logo.icon} text-3xl`}></i>
+                                    <span className="font-bold text-xl">{logo.name}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                    <div className="text-center space-y-6">
+                        <div className="text-xl">
+                            <span className="text-gray-400 font-medium">Dev - </span>
+                            <span className="font-bold text-gray-800 dark:text-gray-200">muridMales</span>
+                        </div>
+                        <div className="inline-block px-8 py-3 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full text-sm font-bold tracking-wide">
+                            ~ Update terus tentang AI jangan menyerah!!!
+                        </div>
+                    </div>
+                </footer>
+            );
+        };
+
+        const App = () => {
+            const [currentStep, setCurrentStep] = useState(0);
+            const [showTerms, setShowTerms] = useState(false);
+            const [showInfo, setShowInfo] = useState(false);
+            const [isDark, setIsDark] = useState(false);
+            const [timer, setTimer] = useState(10);
+            const [formData, setFormData] = useState({});
+            const [errors, setErrors] = useState({});
+            const [isDownloading, setIsDownloading] = useState(false);
+
+            useEffect(() => {
+                if (showTerms && timer > 0) {
+                    const countdown = setInterval(() => setTimer(t => t - 1), 1000);
+                    return () => clearInterval(countdown);
+                }
+            }, [showTerms, timer]);
+
+            useEffect(() => {
+                if (isDark) document.documentElement.classList.add('dark');
+                else document.documentElement.classList.remove('dark');
+            }, [isDark]);
+
+            const handleChange = (e) => {
+                const { name, value } = e.target;
+                setFormData(prev => ({ ...prev, [name]: value }));
+                if (value.trim()) setErrors(prev => {
+                    const newErrors = { ...prev };
+                    delete newErrors[name];
+                    return newErrors;
+                });
+            };
+
+            const validateStep = (stepIdx) => {
+                const fields = steps[stepIdx - 1].fields;
+                const newErrors = {};
+                fields.forEach(f => { if (!formData[f]?.trim()) newErrors[f] = true; });
+                setErrors(newErrors);
+                return Object.keys(newErrors).length === 0;
+            };
+
+            const handleDownload = async () => {
+                setIsDownloading(true);
+                const body = new URLSearchParams(formData);
+                try {
+                    const response = await fetch('/generate', { method: 'POST', body });
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `Laporan_${formData.nama || 'PKL'}.docx`;
+                    a.click();
+                    setTimeout(() => document.getElementById('apa-selanjutnya').scrollIntoView({ behavior: 'smooth' }), 800);
+                } catch (err) { alert("Gagal mengunduh dokumen."); }
+                finally { setIsDownloading(false); }
+            };
+
+            return (
+                <div className="min-h-screen">
+                    <Navbar onShowInfo={() => setShowInfo(true)} onToggleDark={() => setIsDark(!isDark)} isDark={isDark} />
+                    
+                    {currentStep === 0 && (
+                        <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
+                            <div className="p-6 bg-blue-100 dark:bg-blue-900/30 rounded-3xl text-blue-600 dark:text-blue-400 text-6xl mb-8">
+                                <i className="fas fa-file-word"></i>
+                            </div>
+                            <h1 className="text-4xl md:text-5xl font-bold mb-4">{desc.title}</h1>
+                            <p className="text-blue-600 dark:text-blue-400 font-bold mb-8 tracking-widest uppercase text-sm">{ver.version} • {ver.codename}</p>
+                            <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto mb-10 text-lg">{desc.subtitle}</p>
+                            <button onClick={() => setShowTerms(true)} className="bg-blue-600 hover:bg-blue-700 text-white px-12 py-5 rounded-3xl text-xl font-bold shadow-xl shadow-blue-500/20 transform transition hover:-translate-y-1">Mulai Sekarang</button>
+                            <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl w-full">
+                                {desc.features.map((f, i) => (
+                                    <div key={i} className="p-4 bg-white dark:bg-slate-800 rounded-2xl border border-gray-100 dark:border-slate-700 text-sm font-semibold text-gray-500 dark:text-gray-400 shadow-sm flex items-center justify-center gap-3">
+                                        <i className="fas fa-check-circle text-blue-500"></i> {f}
+                                    </div>
+                                ))}
+                            </div>
+                            <Footer />
+                        </div>
+                    )}
+
+                    {currentStep >= 1 && currentStep <= 3 && (
+                        <div className="min-h-screen pt-24 pb-12 px-6 max-w-3xl mx-auto">
+                            <div className="mb-12">
+                                <div className="flex justify-between items-center mb-6">
+                                    {steps.map((s, i) => (
+                                        <div key={s.id} className="flex flex-col items-center">
+                                            <div className={`w-12 h-12 rounded-2xl flex items-center justify-center font-bold mb-2 transition-all duration-500 ${currentStep === s.id ? 'bg-blue-600 text-white scale-110 shadow-lg shadow-blue-500/30' : i < currentStep - 1 ? 'bg-green-500 text-white' : 'bg-white dark:bg-slate-800 text-gray-400 border dark:border-slate-700'}`}>
+                                                {i < currentStep - 1 ? <i className="fas fa-check"></i> : s.id}
+                                            </div>
+                                            <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{s.title}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                                <div className="h-1.5 bg-gray-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                                    <div className="h-full bg-blue-600 transition-all duration-500" style={% raw %}{{ width: `${(currentStep / 3) * 100}%` }}{% endraw %}></div>
+                                </div>
+                            </div>
+                            <div className="bg-white dark:bg-slate-800 rounded-[2.5rem] p-8 md:p-12 shadow-2xl shadow-blue-500/5 border border-gray-50 dark:border-slate-700">
+                                <h2 className="text-3xl font-bold mb-10">Data {steps[currentStep-1].title}</h2>
+                                <div className="space-y-8">
+                                    {steps[currentStep-1].fields.map(f => (
+                                        <div key={f} className="space-y-3 group">
+                                            <label className="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest block transition-colors group-focus-within:text-blue-500">{questions[f].label}</label>
+                                            <input name={f} value={formData[f] || ''} onChange={handleChange} placeholder={questions[f].placeholder} className={`w-full p-5 bg-gray-50 dark:bg-slate-900/50 border border-transparent rounded-3xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:bg-white dark:focus:bg-slate-900 transition-all duration-300 ${errors[f] ? 'error-border' : ''}`} />
+                                            {errors[f] && <p className="text-red-500 text-[10px] font-bold tracking-widest uppercase">Field ini wajib diisi!</p>}
+                                        </div>
+                                    ))}
+                                </div>
+                                <div className="mt-14 flex flex-col md:flex-row gap-4">
+                                    {currentStep > 1 && <button onClick={() => setCurrentStep(currentStep-1)} className="order-2 md:order-1 flex-1 py-5 bg-gray-100 dark:bg-slate-700 text-gray-600 dark:text-gray-300 font-bold rounded-3xl hover:bg-gray-200 dark:hover:bg-slate-600 transition">Kembali</button>}
+                                    <button onClick={() => validateStep(currentStep) && setCurrentStep(currentStep+1)} className="order-1 md:order-2 flex-[2] py-5 bg-blue-600 text-white font-bold rounded-3xl hover:bg-blue-700 shadow-lg shadow-blue-500/30 transition">{currentStep === 3 ? 'Generate Laporan' : 'Selanjutnya'}</button>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {currentStep === 4 && (
+                        <div className="min-h-screen pt-24 pb-12">
+                            <div className="max-w-5xl mx-auto px-6">
+                                <div className="bg-white dark:bg-slate-800 rounded-[3rem] p-12 text-center shadow-2xl border border-gray-50 dark:border-slate-700 mb-20">
+                                    <div className="w-24 h-24 bg-green-100 dark:bg-green-900/30 text-green-500 rounded-full flex items-center justify-center text-4xl mx-auto mb-8 shadow-inner"><i className="fas fa-check"></i></div>
+                                    <h2 className="text-4xl font-bold mb-4">Yeay! Laporan Siap</h2>
+                                    <p className="text-gray-500 dark:text-gray-400 mb-12 max-w-lg mx-auto text-lg">Dokumen Anda telah berhasil dibuat. Klik tombol di bawah untuk menyimpannya.</p>
+                                    <div className="flex flex-col md:flex-row gap-6 justify-center">
+                                        <button onClick={handleDownload} disabled={isDownloading} className="bg-blue-600 hover:bg-blue-700 text-white px-12 py-5 rounded-3xl font-bold shadow-xl shadow-blue-500/30 flex items-center justify-center gap-4 transition text-lg">{isDownloading ? <i className="fas fa-spinner animate-spin"></i> : <i className="fas fa-download"></i>} Unduh Dokumen</button>
+                                        <button onClick={() => setCurrentStep(0)} className="bg-gray-100 dark:bg-slate-700 dark:text-gray-200 text-gray-600 px-12 py-5 rounded-3xl font-bold hover:bg-gray-200 transition text-lg">Ke Halaman Awal</button>
+                                    </div>
+                                </div>
+                                <div id="apa-selanjutnya" className="space-y-12 scroll-mt-24">
+                                    <div className="text-center"><h3 className="text-3xl font-bold mb-3">Apa selanjutnya yang harus anda lakukan?</h3><div className="h-1.5 w-20 bg-blue-600 rounded-full mx-auto"></div></div>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                        {guides.map(g => (
+                                            <div key={g.id} className="bg-white dark:bg-slate-800 rounded-[2.5rem] overflow-hidden shadow-xl border border-gray-50 dark:border-slate-700 group">
+                                                <div className="aspect-[4/3] bg-gray-100 dark:bg-slate-900 relative overflow-hidden">
+                                                    {g.type === 'image' ? <img src={`/assets/${g.asset}`} className="w-full h-full object-cover group-hover:scale-105 transition duration-700" /> : <video controls className="w-full h-full object-cover"><source src={`/assets/${g.asset}`} type="video/mp4" /></video>}
+                                                    <div className="absolute top-6 left-6 bg-blue-600 text-white w-10 h-10 rounded-2xl flex items-center justify-center font-bold z-10 shadow-lg">{g.id}</div>
+                                                </div>
+                                                <div className="p-8"><h4 className="font-bold text-xl mb-3">{g.title}</h4><p className="text-gray-500 dark:text-gray-400 leading-relaxed text-sm">{g.description}</p></div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                    <div className="bg-amber-50 dark:bg-amber-900/20 border-2 border-amber-200 dark:border-amber-900/50 p-10 rounded-[2.5rem] flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
+                                        <div className="text-amber-500 text-5xl animate-bounce"><i className="fas fa-triangle-exclamation"></i></div>
+                                        <div><h4 className="font-bold text-amber-900 dark:text-amber-400 mb-2 text-2xl">Pesan Penting!</h4><p className="text-amber-800 dark:text-amber-200 text-lg">Pastikan untuk tetap teliti memeriksa isi laporan. Cek kembali setiap nama, jabatan, dan tanggal sebelum dicetak agar tidak ada kesalahan fatal.</p></div>
+                                    </div>
+                                </div>
+                                <Footer />
+                            </div>
+                        </div>
+                    )}
+
+                    <Modal isOpen={showTerms} onClose={() => setShowTerms(false)} title={<><i className="fas fa-shield-halved"></i>{terms.title}</>}>
+                        <div className="bg-gray-50 dark:bg-slate-900 p-6 rounded-2xl text-gray-600 dark:text-gray-400 text-sm mb-8 leading-relaxed whitespace-pre-line border dark:border-slate-700">{terms.content}</div>
+                        <button onClick={() => { setShowTerms(false); setCurrentStep(1); }} disabled={timer > 0} className={`w-full py-5 rounded-3xl font-bold transition-all duration-300 ${timer > 0 ? 'bg-gray-100 dark:bg-slate-700 text-gray-400' : 'bg-blue-600 text-white hover:bg-blue-700 shadow-xl shadow-blue-500/30'}`}>{timer > 0 ? `Baca Dulu (${timer}s)` : 'Saya Setuju & Mengerti'}</button>
+                    </Modal>
+
+                    <Modal isOpen={showInfo} onClose={() => setShowInfo(false)} title={<><i className="fas fa-circle-info"></i>{info.title}</>}>
+                        <p className="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">{info.description}</p>
+                        <div className="space-y-4 mb-8">
+                            <h4 className="font-bold text-gray-800 dark:text-gray-200">Tujuan Utama:</h4>
+                            {info.purpose.map((p, i) => (<div key={i} className="flex gap-3 text-sm text-gray-500 dark:text-gray-400"><i className="fas fa-check text-blue-500 mt-1"></i><span>{p}</span></div>))}
+                        </div>
+                        <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-2xl text-xs text-blue-600 dark:text-blue-400 leading-relaxed italic"><i className="fas fa-bullhorn mr-2"></i>{info.disclaimer}</div>
+                    </Modal>
+                </div>
+            );
+        };
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));
+        }
+    </script>
+</body>
+</html>
