@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Generator Laporan PKL | v2.0</title>
+    <title>Generator Laporan PKL | v2.0.1</title>
     <link rel="icon" type="image/svg+xml" href="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#3b82f6">
@@ -116,9 +116,24 @@
             const [showInfo, setShowInfo] = useState(false);
             const [isDark, setIsDark] = useState(false);
             const [timer, setTimer] = useState(10);
-            const [formData, setFormData] = useState({});
+            const [formData, setFormData] = useState(() => {
+                const saved = sessionStorage.getItem('formData');
+                return saved ? JSON.parse(saved) : {};
+            });
             const [errors, setErrors] = useState({});
             const [isDownloading, setIsDownloading] = useState(false);
+
+            useEffect(() => {
+                const navType = window.performance.getEntriesByType('navigation')[0]?.type;
+                if (navType === 'reload') {
+                    sessionStorage.removeItem('formData');
+                    setFormData({});
+                }
+            }, []);
+
+            useEffect(() => {
+                sessionStorage.setItem('formData', JSON.stringify(formData));
+            }, [formData]);
 
             useEffect(() => {
                 if (showTerms && timer > 0) {
@@ -161,7 +176,6 @@
                     a.href = url;
                     a.download = `Laporan_${formData.nama || 'PKL'}.docx`;
                     a.click();
-                    setTimeout(() => document.getElementById('apa-selanjutnya').scrollIntoView({ behavior: 'smooth' }), 800);
                 } catch (err) { alert("Gagal mengunduh dokumen."); }
                 finally { setIsDownloading(false); }
             };
