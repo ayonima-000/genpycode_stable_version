@@ -42,4 +42,4 @@ Buka browser dan akses ke: `http://localhost:8080`
 ## 📝 Lisensi & Disclaimer
 Website ini dibangun untuk efisiensi waktu siswa. Pastikan untuk tetap memeriksa kembali isi laporan setelah diunduh sebelum dicetak. 
 
-**Build with ❤️ by muridMales**
+**Build by muridMales**
